@@ -8,14 +8,7 @@
     --head-bg: #1C2530; --head-ink: #F2F5F9; --head-blue: #8FB2E8; --head-steel: #AFBDCC;
     --mark: rgba(36,86,166,0.18);
   }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
-      --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
-      --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
-      --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
-    }
-  }
+  /* 淺色為預設；深色僅由刊頭切換鈕手動啟用（不跟隨系統） */
   :root[data-theme="dark"] {
     --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
     --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
@@ -56,6 +49,10 @@
   .searchbox input { background: none; border: none; outline: none; color: var(--head-ink); font-family: "Noto Sans TC",sans-serif; font-size: 13.5px; width: 165px; }
   .searchbox input::placeholder { color: #7C8CA0; }
   .searchbox .glyph { color: var(--head-blue); font-family: "IBM Plex Mono",monospace; font-size: 13px; }
+  .themebtn { background: none; border: none; cursor: pointer; padding: 2px 0;
+    font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--head-steel);
+    border-bottom: 1px solid transparent; transition: color .15s,border-color .15s; }
+  .themebtn:hover { color: var(--head-ink); border-color: var(--head-blue); }
 
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
   .dim { display: flex; align-items: center; gap: 16px; margin: 52px 0 22px; }
@@ -176,6 +173,7 @@
     <nav class="top-links">
       <a href="index.html">← 期別列表</a>
       <a href="https://www.me.ntu.edu.tw" target="_blank" rel="noopener">機械系網站</a>
+      <button class="themebtn" aria-label="切換深淺配色">DARK ◑</button>
     </nav>
   </div>
 </header>
@@ -272,6 +270,25 @@
     if (!c) return;
     var el = document.getElementById(c.getAttribute('data-target'));
     if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  // 淺色為預設；深色由刊頭切換鈕手動啟用並記住偏好
+  var THEME_KEY = 'ntume-epaper-theme';
+  function setTheme(dark) {
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    document.querySelectorAll('.themebtn').forEach(function (b) {
+      b.textContent = dark ? 'LIGHT ◐' : 'DARK ◑';
+    });
+    try { localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); } catch (err) {}
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (err) {}
+  setTheme(savedTheme === 'dark');
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.themebtn')) {
+      setTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+    }
   });
 })();
 </script>
