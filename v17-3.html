@@ -1,0 +1,295 @@
+<title>機械系電子報 第十七年 第三期</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #F4F6F8; --surface: #FFFFFF; --ink: #1C2530; --steel: #66788C;
+    --blueprint: #2456A6; --blueprint-soft: rgba(36,86,166,0.07);
+    --grid-line: rgba(36,86,166,0.05); --crimson: #8A2232; --border: #D5DCE4;
+    --head-bg: #1C2530; --head-ink: #F2F5F9; --head-blue: #8FB2E8; --head-steel: #AFBDCC;
+    --mark: rgba(36,86,166,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+      --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+      --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+      --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+    --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+    --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+    --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0; background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink); font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size: 16px; line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  mark { background: var(--mark); color: inherit; padding: 0 1px; }
+  :focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--head-bg); color: var(--head-ink); transition: box-shadow .25s; }
+  .topbar.scrolled { box-shadow: 0 4px 18px rgba(10,16,24,.35); }
+  .topbar-in { max-width: 1080px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
+  .brand a { display: flex; align-items: baseline; gap: 12px; }
+  .brand .zh { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: 20px; letter-spacing: .04em; }
+  .brand .no { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--head-blue); letter-spacing: .14em; }
+  .top-links { display: flex; gap: 16px; align-items: center; font-family: "IBM Plex Mono",monospace; font-size: 12px; }
+  .top-links a { color: var(--head-steel); padding: 2px 0; border-bottom: 1px solid transparent; transition: color .15s,border-color .15s; }
+  .top-links a:hover, .top-links a:focus-visible { color: var(--head-ink); border-color: var(--head-blue); }
+  .searchbox { display: flex; align-items: center; gap: 8px; border: 1px solid #3A4859; background: rgba(255,255,255,.06); padding: 5px 12px; }
+  .searchbox:focus-within { border-color: var(--head-blue); }
+  .searchbox input { background: none; border: none; outline: none; color: var(--head-ink); font-family: "Noto Sans TC",sans-serif; font-size: 13.5px; width: 165px; }
+  .searchbox input::placeholder { color: #7C8CA0; }
+  .searchbox .glyph { color: var(--head-blue); font-family: "IBM Plex Mono",monospace; font-size: 13px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  .dim { display: flex; align-items: center; gap: 16px; margin: 52px 0 22px; }
+  .dim .line { flex: 1; height: 1px; background: var(--blueprint); position: relative; }
+  .dim .line::before, .dim .line::after { content: ""; position: absolute; top: -3.5px; width: 1px; height: 8px; background: var(--blueprint); }
+  .dim .line::before { left: 0; } .dim .line::after { right: 0; }
+  .dim .tag { font-family: "IBM Plex Mono",monospace; font-size: 12px; letter-spacing: .16em; color: var(--blueprint); white-space: nowrap; }
+  h1.page { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(26px,4.5vw,36px); line-height: 1.35; margin: 26px 0 4px; text-wrap: balance; }
+  .page-meta { font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--steel); letter-spacing: .1em; display: flex; gap: 16px; flex-wrap: wrap; }
+  .page-meta a { color: var(--blueprint); border-bottom: 1px solid transparent; }
+  .page-meta a:hover { border-color: var(--blueprint); }
+  .sec-note { color: var(--steel); font-size: 14px; margin: 0 0 8px; }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 6px; }
+  .chip { font-family: "Noto Sans TC",sans-serif; font-size: 13px; cursor: pointer; padding: 4px 13px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--steel);
+    transition: border-color .15s,color .15s,background .15s,transform .1s; }
+  .chip b { font-family: "IBM Plex Mono",monospace; font-weight: 500; font-size: 11px; color: var(--blueprint); }
+  .chip:hover { border-color: var(--blueprint); color: var(--ink); }
+  .chip:active { transform: scale(.96); }
+  .chip.hot { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .chip.hot b { color: rgba(255,255,255,.75); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-top: 20px; }
+  .hero.solo { grid-template-columns: 1fr; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .feature { border: 1.5px solid var(--ink); background: var(--surface); padding: 0; display: block; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(28,37,48,.10); }
+  .feature-body { display: block; padding: 22px 28px 26px; }
+
+  /* photos: 預設全彩, hover 微放大提亮 */
+  .ph { position: relative; display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--blueprint-soft); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .feature:hover .ph img, .cell:hover .ph img, .mini:hover .ph-sm img {
+    transform: scale(1.04); filter: brightness(1.05) saturate(1.06); }
+  .ph.noimg { display: grid; place-items: center; }
+  .ph.noimg svg { width: 46px; height: 46px; color: var(--blueprint); opacity: .8; }
+  .ph-sm { position: relative; display: block; width: 72px; height: 72px; flex-shrink: 0; overflow: hidden; background: var(--blueprint-soft); }
+  .ph-sm img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .ph-sm.noimg { display: grid; place-items: center; }
+  .ph-sm.noimg svg { width: 30px; height: 30px; color: var(--blueprint); opacity: .8; }
+
+  /* procedural issue cover (list page) */
+  .coversvg { display: block; width: 100%; aspect-ratio: 3/2; height: auto; }
+  .cat-label { display: block; font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .16em; color: var(--blueprint); margin-bottom: 8px; }
+  .feature h3 { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(20px,3.2vw,27px); line-height: 1.5; margin: 0; text-wrap: balance; transition: color .15s; }
+  .feature:hover h3 { color: var(--blueprint); }
+  .excerpt { display: block; border-left: 2px solid var(--blueprint); background: var(--blueprint-soft); padding: 10px 16px; font-size: 14px; line-height: 1.9; color: var(--steel); margin-top: 14px; }
+  .excerpt .x-tag { font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .read { display: inline-block; margin-top: 16px; font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--crimson); letter-spacing: .1em; }
+  .side { display: grid; gap: 12px; align-content: start; }
+  .mini { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border); background: var(--surface); padding: 12px 16px; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s; }
+  .mini:hover { transform: translateX(4px); border-color: var(--blueprint); }
+  .mini .mini-body { display: block; min-width: 0; padding-right: 14px; }
+  .a-arrow { position: absolute; right: 14px; bottom: 10px; font-family: "IBM Plex Mono",monospace; font-size: 13px; color: var(--blueprint); opacity: 0; transform: translateX(-6px); transition: opacity .18s,transform .18s; }
+  .mini:hover .a-arrow, .cell:hover .a-arrow, .icard:hover .a-arrow { opacity: 1; transform: translateX(0); }
+
+  /* category sections on issue pages */
+  .catsec { scroll-margin-top: 96px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 12px; }
+  .cell { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .cell:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 8px 18px rgba(28,37,48,.08); }
+  .cell-body { display: block; padding: 12px 16px 24px; }
+
+  /* prev / next */
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+  @media (max-width: 620px) { .pn { grid-template-columns: 1fr; } }
+  .pn a { border: 1px solid var(--border); background: var(--surface); padding: 16px 20px; transition: transform .18s,border-color .18s; }
+  .pn a:hover { border-color: var(--blueprint); transform: translateY(-2px); }
+  .pn .k { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .pn .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 16px; }
+  .pn .next { text-align: right; grid-column: 2; }
+  @media (max-width: 620px) { .pn .next { grid-column: auto; } }
+
+  /* list page: issue cards */
+  .igrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 14px; }
+  .icard { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .icard:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 10px 22px rgba(28,37,48,.09); }
+  .icard:hover .coversvg { opacity: .85; }
+  .coversvg { transition: opacity .25s; }
+  .icard-body { display: block; padding: 14px 20px 26px; border-top: 1px solid var(--border); }
+  .icard .no { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 6px; }
+  .icard .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 18px; line-height: 1.5; display: block; transition: color .15s; }
+  .icard:hover .t { color: var(--blueprint); }
+  .icard .d { font-family: "IBM Plex Mono",monospace; font-size: 11px; color: var(--steel); letter-spacing: .08em; display: block; margin: 4px 0 8px; }
+  .icard .tags { font-size: 12px; color: var(--steel); line-height: 1.7; }
+  .icard.latest { border: 1.5px solid var(--crimson); }
+  .icard.latest .badge { position: absolute; top: -1px; right: -1px; background: var(--crimson); color: #fff; font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; padding: 3px 10px; }
+  .result-info { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--blueprint); letter-spacing: .1em; margin: 10px 0 0; min-height: 18px; }
+  .hidden { display: none !important; }
+
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s,transform .5s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+  #topgear { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface); color: var(--blueprint); cursor: pointer;
+    display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s,transform .15s;
+    box-shadow: 0 6px 16px rgba(28,37,48,.12); }
+  #topgear.show { opacity: 1; pointer-events: auto; }
+  #topgear:hover { transform: scale(1.08); }
+  #topgear svg { width: 26px; height: 26px; display: block; }
+
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1.5px solid var(--ink);
+    font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--steel);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="index.html">
+      <span class="zh">機械系電子報</span>
+      <span class="no">VOL.17 / NO.3 · 2024/09/30</span>
+    </a></div>
+    <nav class="top-links">
+      <a href="index.html">← 期別列表</a>
+      <a href="https://www.me.ntu.edu.tw" target="_blank" rel="noopener">機械系網站</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page">第十七年 第三期</h1>
+  <div class="page-meta">
+    <span>VOL.17 / NO.3</span><span>發行日 2024/09/30</span><span>共 34 篇</span>
+    <a href="https://epaper.ntu.edu.tw/view.php?listid=148&amp;id=34089" target="_blank" rel="noopener">在原站開啟本期 →</a>
+  </div>
+  <div class="chips"><button class="chip" data-target="v17-3-c0">紀念文章 <b>34</b></button></div>
+  <div class="hero">
+    <a class="feature reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/001/Upload/1866/relfile/118252/239786/42538529-0166-4036-b29b-e42b281d3e01.pdf" target="_blank" rel="noopener">
+      <svg class="coversvg" viewBox="0 0 360 240" role="img" aria-label="第十七年 第三期 封面"><rect width="360" height="240" fill="var(--blueprint-soft)"/><path d="M0 60H360M0 120H360M0 180H360M60 0V240M120 0V240M180 0V240M240 0V240M300 0V240" stroke="var(--grid-line)" stroke-width="1"/><g opacity="0.5"><circle cx="200" cy="108" r="49" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="200" cy="108" r="35" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="200" cy="108" r="3" fill="var(--blueprint)"/></g><g opacity="0.5"><circle cx="279" cy="46" r="27" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="279" cy="46" r="13" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="279" cy="46" r="3" fill="var(--blueprint)"/></g><g opacity="0.5"><circle cx="263" cy="36" r="57" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="263" cy="36" r="43" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="263" cy="36" r="3" fill="var(--blueprint)"/></g><text x="22" y="172" font-family="IBM Plex Mono,monospace" font-size="40" font-weight="600" letter-spacing="2" fill="var(--ink)">VOL.17</text><text x="22" y="200" font-family="IBM Plex Mono,monospace" font-size="17" letter-spacing="2" fill="var(--blueprint)">NO.3</text><text x="22" y="222" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.5" fill="var(--steel)">2024/09/30</text></svg>
+      <span class="feature-body">
+        <span class="cat-label">FEATURE — 紀念文章</span>
+        <h3>懷念馬劍清教授徵文 （8月25日截稿）</h3>
+        
+        <span class="read">READ MORE →</span>
+      </span>
+    </a>
+    <div class="side"><a class="mini reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/001/Upload/1866/relfile/118252/239682/b148b5d2-c2ba-4144-b075-830d9ffe8686.pdf" target="_blank" rel="noopener"><span class="ph-sm noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="mini-body"><span class="cat-label">紀念文章</span>馬劍清教授遠行紀念</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239807.html" target="_blank" rel="noopener"><span class="ph-sm"><img src="img/187692_239807.jpg" alt="送別馬劍清教授的那一天 黎芮伶 黎芮伶撰 2024/8/4（日）早上11點於台北市立殯儀館的景明廳，是為我們敬愛的恩師—臺大機械馬劍清終身特聘教授舉行告別奠 首圖" loading="lazy"></span><span class="mini-body"><span class="cat-label">紀念文章</span>送別馬劍清教授的那一天 黎芮伶 黎芮伶撰 2024/8/4（日）早上11點於台北市立殯儀館的景明廳，是為我們敬愛的恩師—臺大機械馬劍清終身特聘教授舉行告別奠</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239771.html" target="_blank" rel="noopener"><span class="ph-sm"><img src="img/187692_239771.jpg" alt="驚濤駭浪後的重生：深愛台大機械系四十年的馬劍清老師 馬師母 馬師母（李青蓉教授) 7月4日猶如駕著小船出遊的三天兩夜之旅，突如其來遭遇到暴風雨，驚濤駭浪，雷電豪不留情襲擊小船，使得破損的船身，載浮 首圖" loading="lazy"></span><span class="mini-body"><span class="cat-label">紀念文章</span>驚濤駭浪後的重生：深愛台大機械系四十年的馬劍清老師 馬師母 馬師母（李青蓉教授) 7月4日猶如駕著小船出遊的三天兩夜之旅，突如其來遭遇到暴風雨，驚濤駭浪，雷電豪不留情襲擊小船，使得破損的船身，載浮</span><span class="a-arrow" aria-hidden="true">→</span></a></div>
+  </div>
+  <section class="catsec" id="v17-3-c0"><div class="dim"><span class="tag">SEC. 01</span><span class="line"></span><span class="tag">紀念文章 · 34 篇</span></div><div class="grid"><a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/001/Upload/1866/relfile/118252/239786/42538529-0166-4036-b29b-e42b281d3e01.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">懷念馬劍清教授徵文 （8月25日截稿）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/001/Upload/1866/relfile/118252/239682/b148b5d2-c2ba-4144-b075-830d9ffe8686.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">馬劍清教授遠行紀念</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239807.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239807.jpg" alt="送別馬劍清教授的那一天 黎芮伶 黎芮伶撰 2024/8/4（日）早上11點於台北市立殯儀館的景明廳，是為我們敬愛的恩師—臺大機械馬劍清終身特聘教授舉行告別奠 首圖" loading="lazy"></span><span class="cell-body">送別馬劍清教授的那一天 黎芮伶 黎芮伶撰 2024/8/4（日）早上11點於台北市立殯儀館的景明廳，是為我們敬愛的恩師—臺大機械馬劍清終身特聘教授舉行告別奠</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239771.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239771.jpg" alt="驚濤駭浪後的重生：深愛台大機械系四十年的馬劍清老師 馬師母 馬師母（李青蓉教授) 7月4日猶如駕著小船出遊的三天兩夜之旅，突如其來遭遇到暴風雨，驚濤駭浪，雷電豪不留情襲擊小船，使得破損的船身，載浮 首圖" loading="lazy"></span><span class="cell-body">驚濤駭浪後的重生：深愛台大機械系四十年的馬劍清老師 馬師母 馬師母（李青蓉教授) 7月4日猶如駕著小船出遊的三天兩夜之旅，突如其來遭遇到暴風雨，驚濤駭浪，雷電豪不留情襲擊小船，使得破損的船身，載浮</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239818.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239818.jpg" alt="馬老師告別式追思文 莊嘉揚系主任 莊嘉揚系主任 這是悲痛的一個月，我6月23日失去了父親，7月15日馬老師又離我們而去。 最後 首圖" loading="lazy"></span><span class="cell-body">馬老師告別式追思文 莊嘉揚系主任 莊嘉揚系主任 這是悲痛的一個月，我6月23日失去了父親，7月15日馬老師又離我們而去。 最後</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240189.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240189.jpg" alt="我人生永遠的嚴師與慈父 馬鈺棠 馬鈺棠 Ma Kenneth 這個名字，是爸爸以他的姓氏來為我取的英文名字，這也反映了他多麼熱愛機械(mechanics) 。 從小，爸 首圖" loading="lazy"></span><span class="cell-body">我人生永遠的嚴師與慈父 馬鈺棠 馬鈺棠 Ma Kenneth 這個名字，是爸爸以他的姓氏來為我取的英文名字，這也反映了他多麼熱愛機械(mechanics) 。 從小，爸</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240194.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240194.jpg" alt="懷念馬劍清教授 王建凱、吳筱梅 王建凱副教授、吳筱梅助理教授 中華民國113年8月24日 緬懷摯愛的師長－馬劍清教 首圖" loading="lazy"></span><span class="cell-body">懷念馬劍清教授 王建凱、吳筱梅 王建凱副教授、吳筱梅助理教授 中華民國113年8月24日 緬懷摯愛的師長－馬劍清教</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240193.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">在溫煦的陽光下------我的老師馬劍清教授 陳四桂 陳四桂系友 1989年，盛夏，懷著忐忑不安的心情，我敲開老師志鴻館研究室的門，向老師訴說自己對數學的喜愛，希望成為老師的學生，老師溫煦的</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240192.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240192.jpg" alt="永念師恩 戴國釗 戴國釗博士生 和老師的最後一次見面定格在7月2日傍晚，老師一如往常叮囑碩零的學弟認真學習儀器訓練的内容，言語中總是充滿了關懷和期待，即使 首圖" loading="lazy"></span><span class="cell-body">永念師恩 戴國釗 戴國釗博士生 和老師的最後一次見面定格在7月2日傍晚，老師一如往常叮囑碩零的學弟認真學習儀器訓練的内容，言語中總是充滿了關懷和期待，即使</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240191.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240191.jpg" alt="懷念馬劍清教授：中華民國力學學會最關鍵的靈魂人物 陳俊杉 陳俊杉 台灣大學土木系教授、中華民國力學學會理事長（2020-2022） 2024.08.25 馬劍清教授，或我習慣稱之為馬老師， 首圖" loading="lazy"></span><span class="cell-body">懷念馬劍清教授：中華民國力學學會最關鍵的靈魂人物 陳俊杉 陳俊杉 台灣大學土木系教授、中華民國力學學會理事長（2020-2022） 2024.08.25 馬劍清教授，或我習慣稱之為馬老師，</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240074.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">紀念社團指導老師馬劍清教授 林法勤 林法勤 台大森林系副教授 我雖然不是機械系系友，但大學時期則與機械系有很深的緣份：舉凡應力、材力以及大三的工場實習及電子學等課程，皆在機</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240073.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">懷念馬劍清教授 廖展誼 廖展誼 中央大學機械系助理教授 最早對於馬劍清老師的記憶是2008年，那時自己僅是一位機械系隔壁的應用力學所碩士班學生，未曾修過馬老師的</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240071.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240071.jpg" alt="馬老師追思文 蘇于琪 成大土木 蘇于琪教授 碩一的時候，我跟馬老師說想做理論，老師想了一個題目給我，我跟他說我沒興趣，後來老師又想了另一個題目，同時給我資料， 首圖" loading="lazy"></span><span class="cell-body">馬老師追思文 蘇于琪 成大土木 蘇于琪教授 碩一的時候，我跟馬老師說想做理論，老師想了一個題目給我，我跟他說我沒興趣，後來老師又想了另一個題目，同時給我資料，</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240219.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240219.jpg" alt="追思與緬懷馬劍清教授 林見昌 林見昌 國立虎尾科技大學前校長 看到2024年8月17日力學學會轉傳電郵，告知台大機械系馬劍清教授已於7月15病逝，讓我感到愕然與不捨，有點不敢置信！ 首圖" loading="lazy"></span><span class="cell-body">追思與緬懷馬劍清教授 林見昌 林見昌 國立虎尾科技大學前校長 看到2024年8月17日力學學會轉傳電郵，告知台大機械系馬劍清教授已於7月15病逝，讓我感到愕然與不捨，有點不敢置信！</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_240213.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_240213.jpg" alt="馬劍清老師(回憶分享) 龔瑞清 龔瑞清系友 確定升上研究所後，我寄信給馬老師說想瞭解實驗室，老師很快地就回信，並與我以及多位同學相約在辦公室，這是我和馬老師的第一次見面 首圖" loading="lazy"></span><span class="cell-body">馬劍清老師(回憶分享) 龔瑞清 龔瑞清系友 確定升上研究所後，我寄信給馬老師說想瞭解實驗室，老師很快地就回信，並與我以及多位同學相約在辦公室，這是我和馬老師的第一次見面</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239846.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239846.jpg" alt="緬懷師恩 黃育熙 黃育熙教授 「想要做理論？還是想要做實驗？」回想起23年前(2001年)，學長們描述進入破壞實驗室時，老師一定會問的問題。然而我從大三( 首圖" loading="lazy"></span><span class="cell-body">緬懷師恩 黃育熙 黃育熙教授 「想要做理論？還是想要做實驗？」回想起23年前(2001年)，學長們描述進入破壞實驗室時，老師一定會問的問題。然而我從大三(</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239864.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">感恩師恩：從學術到實作，奠定扎實邏輯思維的兩年 許詠荏 許詠荏系友 感謝老師兩年的指導，不只教導我做學術的態度，更奠定了往後扎實的邏輯思考。老師在教學過程中多建議學生勇於嘗試，實作後根據結果再</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239865.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">真心關懷：馬劍清老師對學生無私的支持與指引 吳柏萱 吳柏萱系友 「印象中通常是剛入行的老師才會這麼熱忱，沒想到任教二十多年的資深老師，對學生如此樂意的付出與關心。」馬劍清是我的導師，個性很</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239863.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">研究之路的開端：跟隨馬劍清老師習得的寶貴能力 莊禎祁 莊禎祁系友 念研究所選擇固力組，我跟隨馬劍清老師做研究，從找主題、發現問題、了解並解決問題，養成重要的能力，這些都是大學沒有學過的經驗。</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239862.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">溫暖指引：馬劍清老師的悉心關懷與支持 鄭志浩 鄭志浩系友 我很喜歡馬劍清導師，他常會找導生聊聊天，看有甚麼需要幫忙的地方，是一位樂意聽學生說話，慈祥又溫和的老師。我申請到業界實習也是</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239861.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">材料力學的啟蒙與實踐：馬劍清老師的核心智慧 謝佳宏 謝佳宏系友 馬劍清老師的材料力學、高等材料力學，直到現在工作上都還用得到，老師可以把很複雜的理論有條有理解釋清楚，在研究所推甄說明會跟學</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239859.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239859.jpg" alt="馬老師如父：從學術指導到生活關懷的無私奉獻 蔡宏毅 蔡宏毅系友 跟老師的第一次接觸是在波動力學課，當時還是用投影片上課，老師非常仔細的講解每一個公式的物理意義，帶我們由淺入深的進入學術的領 首圖" loading="lazy"></span><span class="cell-body">馬老師如父：從學術指導到生活關懷的無私奉獻 蔡宏毅 蔡宏毅系友 跟老師的第一次接觸是在波動力學課，當時還是用投影片上課，老師非常仔細的講解每一個公式的物理意義，帶我們由淺入深的進入學術的領</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239830.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">永遠的背影：回憶馬老師的最後時光 趙振綱 趙振綱 第一次見到馬老師是民國76年暑假在台大學生活動中心，由於彼此有相同的研究領域再加上當時都是單身，之後便成為無話不談的好友。馬老師</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239773.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">生命中最美好的時光-懷念恩師馬劍清教授 蔡傳暉 蔡傳暉系友 (馬劍清教授的第一位碩士班研究生、博士班研究生) 1985年夏天，我在當完兵又工作一年後重回校園，考入碩士班就讀。開學不久就要找定</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239675.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239675.jpg" alt="懷念馬劍清老師 楊申語 楊申語教授 馬老師走得太突然，好像一顆閃亮的星星隕落。上一刻還和我們笑談，下一刻便離開了這個世界。一切美好成為追憶，留下無限的懷念。 首圖" loading="lazy"></span><span class="cell-body">懷念馬劍清老師 楊申語 楊申語教授 馬老師走得太突然，好像一顆閃亮的星星隕落。上一刻還和我們笑談，下一刻便離開了這個世界。一切美好成為追憶，留下無限的懷念。</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239674.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239674.jpg" alt="追思馬老師 林育志 林育志系友 當年決定跟從馬老師做研究，除了因為知道他從事理論分析，深厚的數理能力令人佩服，更由於在擔任機械系計算機中心助教時，幾次的接觸 首圖" loading="lazy"></span><span class="cell-body">追思馬老師 林育志 林育志系友 當年決定跟從馬老師做研究，除了因為知道他從事理論分析，深厚的數理能力令人佩服，更由於在擔任機械系計算機中心助教時，幾次的接觸</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239672.html" target="_blank" rel="noopener"><span class="ph"><img src="img/187692_239672.jpg" alt="致我的恩師馬老師 莊國志 莊國志系友 我在找馬老師攻讀博士學位之前是在機械系的其他組，雖然跟的也是極為優秀的老師，在研究過程中對固體力學產生了興趣，加上從謝淑華老 首圖" loading="lazy"></span><span class="cell-body">致我的恩師馬老師 莊國志 莊國志系友 我在找馬老師攻讀博士學位之前是在機械系的其他組，雖然跟的也是極為優秀的老師，在研究過程中對固體力學產生了興趣，加上從謝淑華老</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239671.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">追思劍清兄二三事 吳文方 吳文方教授07/18/2024 一方面配合中華民國力學學會「力學大師」訪談活動，另一方面也可作為臺大機械工學博物館歷史影像檔案及</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239670.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">哲人日已遠、典型在夙昔---追思馬劍清教授 吳文方 吳文方教授07/17/2024 依稀記得洞悉系上事務的一位劉姓教授曾經說過，(台大)機械系有個老馬在會議裡帶頭指出個方向，再由老吳我搓一搓、補充一下，事</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239668.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">記憶中的馬老師 黃宋儒 黃宋儒系友 相信 R9X 級機械所固力組的校友們，應該都修過馬劍清老師開的必修課《線性彈性力學》（線彈），而且大部份的人或許都像我一樣，</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239669.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">師恩如山 傳承不息 蔡瑜斐 蔡瑜斐系友 得知事情的當下心情其實很平靜，直到晚上回到家跟太太說了這件事並看到書架上的論文，眼淚才止不住地流下來。</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239667.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">待人宜寬，律己宜嚴的馬老師 洪光民 洪光民系友 博士班畢業前一年，我正在高興終於把一個力學問題的應力以及位移的解析解導出，因為這可是我畢業的依據之一。按照慣例我把二十幾頁的詳細推導過程手稿</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239666.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">悼馬劍清老師 黃漢邦 黃漢邦教授 機械空傯卅八載 桃李天下盡此門 無常不知何時至 活在當下報此身</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="https://www.me.ntu.edu.tw/epaper/20240930/News_Content_n_187692_s_239776.html" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3s2.2 2.6 2.2 4.4A2.2 2.2 0 0 1 12 9.6a2.2 2.2 0 0 1-2.2-2.2C9.8 5.6 12 3 12 3Z"/><path d="M10 12h4v8h-4v-8Z"/><path d="M7 20h10"/></svg></span><span class="cell-body">悼馬劍清老師 林玉燕 林玉燕 哲人其萎 教澤永存</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section>
+  <nav class="pn"><a href="v17-4.html"><span class="k">← 較新一期</span><span class="t">第十七年 第四期</span></a><a class="next" href="sp10.html"><span class="k">較舊一期 →</span><span class="t">懷念馬劍清教授徵文邀請</span></a></nav>
+  <footer>
+    <span>NTUME E-PAPER · VOL.17 / NO.3</span>
+    <span>資料來源：臺大機械系電子報</span>
+  </footer>
+</div>
+
+<button id="topgear" aria-label="回到頁首" title="回到頁首">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" id="gearsvg">
+    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+    <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var topbar = document.getElementById('topbar');
+  var gearBtn = document.getElementById('topgear');
+  var gearSvg = document.getElementById('gearsvg');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      topbar.classList.toggle('scrolled', y > 8);
+      gearBtn.classList.toggle('show', y > 480);
+      if (!reduced) gearSvg.style.transform = 'rotate(' + (y / 4) + 'deg)';
+      ticking = false;
+    });
+  }, { passive: true });
+  gearBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  function arm(root) {
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -5% 0px' });
+      root.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+    } else {
+      root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+  window.__armReveal = arm;
+  arm(document);
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip[data-target]');
+    if (!c) return;
+    var el = document.getElementById(c.getAttribute('data-target'));
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+</script>

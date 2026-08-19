@@ -1,0 +1,278 @@
+<title>機械系電子報 第十一年 第四期</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #F4F6F8; --surface: #FFFFFF; --ink: #1C2530; --steel: #66788C;
+    --blueprint: #2456A6; --blueprint-soft: rgba(36,86,166,0.07);
+    --grid-line: rgba(36,86,166,0.05); --crimson: #8A2232; --border: #D5DCE4;
+    --head-bg: #1C2530; --head-ink: #F2F5F9; --head-blue: #8FB2E8; --head-steel: #AFBDCC;
+    --mark: rgba(36,86,166,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+      --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+      --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+      --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+    --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+    --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+    --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0; background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink); font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size: 16px; line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  mark { background: var(--mark); color: inherit; padding: 0 1px; }
+  :focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--head-bg); color: var(--head-ink); transition: box-shadow .25s; }
+  .topbar.scrolled { box-shadow: 0 4px 18px rgba(10,16,24,.35); }
+  .topbar-in { max-width: 1080px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
+  .brand a { display: flex; align-items: baseline; gap: 12px; }
+  .brand .zh { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: 20px; letter-spacing: .04em; }
+  .brand .no { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--head-blue); letter-spacing: .14em; }
+  .top-links { display: flex; gap: 16px; align-items: center; font-family: "IBM Plex Mono",monospace; font-size: 12px; }
+  .top-links a { color: var(--head-steel); padding: 2px 0; border-bottom: 1px solid transparent; transition: color .15s,border-color .15s; }
+  .top-links a:hover, .top-links a:focus-visible { color: var(--head-ink); border-color: var(--head-blue); }
+  .searchbox { display: flex; align-items: center; gap: 8px; border: 1px solid #3A4859; background: rgba(255,255,255,.06); padding: 5px 12px; }
+  .searchbox:focus-within { border-color: var(--head-blue); }
+  .searchbox input { background: none; border: none; outline: none; color: var(--head-ink); font-family: "Noto Sans TC",sans-serif; font-size: 13.5px; width: 165px; }
+  .searchbox input::placeholder { color: #7C8CA0; }
+  .searchbox .glyph { color: var(--head-blue); font-family: "IBM Plex Mono",monospace; font-size: 13px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  .dim { display: flex; align-items: center; gap: 16px; margin: 52px 0 22px; }
+  .dim .line { flex: 1; height: 1px; background: var(--blueprint); position: relative; }
+  .dim .line::before, .dim .line::after { content: ""; position: absolute; top: -3.5px; width: 1px; height: 8px; background: var(--blueprint); }
+  .dim .line::before { left: 0; } .dim .line::after { right: 0; }
+  .dim .tag { font-family: "IBM Plex Mono",monospace; font-size: 12px; letter-spacing: .16em; color: var(--blueprint); white-space: nowrap; }
+  h1.page { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(26px,4.5vw,36px); line-height: 1.35; margin: 26px 0 4px; text-wrap: balance; }
+  .page-meta { font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--steel); letter-spacing: .1em; display: flex; gap: 16px; flex-wrap: wrap; }
+  .page-meta a { color: var(--blueprint); border-bottom: 1px solid transparent; }
+  .page-meta a:hover { border-color: var(--blueprint); }
+  .sec-note { color: var(--steel); font-size: 14px; margin: 0 0 8px; }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 6px; }
+  .chip { font-family: "Noto Sans TC",sans-serif; font-size: 13px; cursor: pointer; padding: 4px 13px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--steel);
+    transition: border-color .15s,color .15s,background .15s,transform .1s; }
+  .chip b { font-family: "IBM Plex Mono",monospace; font-weight: 500; font-size: 11px; color: var(--blueprint); }
+  .chip:hover { border-color: var(--blueprint); color: var(--ink); }
+  .chip:active { transform: scale(.96); }
+  .chip.hot { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .chip.hot b { color: rgba(255,255,255,.75); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-top: 20px; }
+  .hero.solo { grid-template-columns: 1fr; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .feature { border: 1.5px solid var(--ink); background: var(--surface); padding: 0; display: block; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(28,37,48,.10); }
+  .feature-body { display: block; padding: 22px 28px 26px; }
+
+  /* photos: 預設全彩, hover 微放大提亮 */
+  .ph { position: relative; display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--blueprint-soft); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .feature:hover .ph img, .cell:hover .ph img, .mini:hover .ph-sm img {
+    transform: scale(1.04); filter: brightness(1.05) saturate(1.06); }
+  .ph.noimg { display: grid; place-items: center; }
+  .ph.noimg svg { width: 46px; height: 46px; color: var(--blueprint); opacity: .8; }
+  .ph-sm { position: relative; display: block; width: 72px; height: 72px; flex-shrink: 0; overflow: hidden; background: var(--blueprint-soft); }
+  .ph-sm img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .ph-sm.noimg { display: grid; place-items: center; }
+  .ph-sm.noimg svg { width: 30px; height: 30px; color: var(--blueprint); opacity: .8; }
+
+  /* procedural issue cover (list page) */
+  .coversvg { display: block; width: 100%; aspect-ratio: 3/2; height: auto; }
+  .cat-label { display: block; font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .16em; color: var(--blueprint); margin-bottom: 8px; }
+  .feature h3 { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(20px,3.2vw,27px); line-height: 1.5; margin: 0; text-wrap: balance; transition: color .15s; }
+  .feature:hover h3 { color: var(--blueprint); }
+  .excerpt { display: block; border-left: 2px solid var(--blueprint); background: var(--blueprint-soft); padding: 10px 16px; font-size: 14px; line-height: 1.9; color: var(--steel); margin-top: 14px; }
+  .excerpt .x-tag { font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .read { display: inline-block; margin-top: 16px; font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--crimson); letter-spacing: .1em; }
+  .side { display: grid; gap: 12px; align-content: start; }
+  .mini { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border); background: var(--surface); padding: 12px 16px; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s; }
+  .mini:hover { transform: translateX(4px); border-color: var(--blueprint); }
+  .mini .mini-body { display: block; min-width: 0; padding-right: 14px; }
+  .a-arrow { position: absolute; right: 14px; bottom: 10px; font-family: "IBM Plex Mono",monospace; font-size: 13px; color: var(--blueprint); opacity: 0; transform: translateX(-6px); transition: opacity .18s,transform .18s; }
+  .mini:hover .a-arrow, .cell:hover .a-arrow, .icard:hover .a-arrow { opacity: 1; transform: translateX(0); }
+
+  /* category sections on issue pages */
+  .catsec { scroll-margin-top: 96px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 12px; }
+  .cell { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .cell:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 8px 18px rgba(28,37,48,.08); }
+  .cell-body { display: block; padding: 12px 16px 24px; }
+
+  /* prev / next */
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+  @media (max-width: 620px) { .pn { grid-template-columns: 1fr; } }
+  .pn a { border: 1px solid var(--border); background: var(--surface); padding: 16px 20px; transition: transform .18s,border-color .18s; }
+  .pn a:hover { border-color: var(--blueprint); transform: translateY(-2px); }
+  .pn .k { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .pn .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 16px; }
+  .pn .next { text-align: right; grid-column: 2; }
+  @media (max-width: 620px) { .pn .next { grid-column: auto; } }
+
+  /* list page: issue cards */
+  .igrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 14px; }
+  .icard { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .icard:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 10px 22px rgba(28,37,48,.09); }
+  .icard:hover .coversvg { opacity: .85; }
+  .coversvg { transition: opacity .25s; }
+  .icard-body { display: block; padding: 14px 20px 26px; border-top: 1px solid var(--border); }
+  .icard .no { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 6px; }
+  .icard .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 18px; line-height: 1.5; display: block; transition: color .15s; }
+  .icard:hover .t { color: var(--blueprint); }
+  .icard .d { font-family: "IBM Plex Mono",monospace; font-size: 11px; color: var(--steel); letter-spacing: .08em; display: block; margin: 4px 0 8px; }
+  .icard .tags { font-size: 12px; color: var(--steel); line-height: 1.7; }
+  .icard.latest { border: 1.5px solid var(--crimson); }
+  .icard.latest .badge { position: absolute; top: -1px; right: -1px; background: var(--crimson); color: #fff; font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; padding: 3px 10px; }
+  .result-info { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--blueprint); letter-spacing: .1em; margin: 10px 0 0; min-height: 18px; }
+  .hidden { display: none !important; }
+
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s,transform .5s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+  #topgear { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface); color: var(--blueprint); cursor: pointer;
+    display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s,transform .15s;
+    box-shadow: 0 6px 16px rgba(28,37,48,.12); }
+  #topgear.show { opacity: 1; pointer-events: auto; }
+  #topgear:hover { transform: scale(1.08); }
+  #topgear svg { width: 26px; height: 26px; display: block; }
+
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1.5px solid var(--ink);
+    font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--steel);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="index.html">
+      <span class="zh">機械系電子報</span>
+      <span class="no">VOL.11 / NO.4 · 2018/12/31</span>
+    </a></div>
+    <nav class="top-links">
+      <a href="index.html">← 期別列表</a>
+      <a href="https://www.me.ntu.edu.tw" target="_blank" rel="noopener">機械系網站</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page">第十一年 第四期</h1>
+  <div class="page-meta">
+    <span>VOL.11 / NO.4</span><span>發行日 2018/12/31</span><span>共 21 篇</span>
+    <a href="https://epaper.ntu.edu.tw/view.php?listid=148&amp;id=28118" target="_blank" rel="noopener">在原站開啟本期 →</a>
+  </div>
+  <div class="chips"><button class="chip" data-target="v11-4-c4">特別報導 <b>1</b></button><button class="chip" data-target="v11-4-c0">總編輯的話 <b>2</b></button><button class="chip" data-target="v11-4-c4">焦點人物 <b>1</b></button><button class="chip" data-target="v11-4-c1">學生園地 <b>5</b></button><button class="chip" data-target="v11-4-c2">系友/教師園地 <b>7</b></button><button class="chip" data-target="v11-4-c3">系務動態 <b>5</b></button></div>
+  <div class="hero">
+    <a class="feature reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_001.html" target="_blank" rel="noopener">
+      <span class="ph"><img src="img/4c512816ca31.jpg" alt="蔡昇富處長 創造工作價值的開路先鋒 首圖" loading="lazy"></span>
+      <span class="feature-body">
+        <span class="cat-label">FEATURE — 特別報導</span>
+        <h3>蔡昇富處長 創造工作價值的開路先鋒</h3>
+        
+        <span class="read">READ MORE →</span>
+      </span>
+    </a>
+    <div class="side"><a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_002.html" target="_blank" rel="noopener"><span class="ph-sm"><img src="img/bf540b03901f.jpg" alt="楊宏智教授兼任飛安會主委 催生運安會成立 首圖" loading="lazy"></span><span class="mini-body"><span class="cat-label">焦點人物</span>楊宏智教授兼任飛安會主委 催生運安會成立</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-6.html" target="_blank" rel="noopener"><span class="ph-sm"><img src="img/50ff788102b6.jpg" alt="顆粒流的惡趣味：(一) 微觀傳遞機制 首圖" loading="lazy"></span><span class="mini-body"><span class="cat-label">系友/教師園地</span>顆粒流的惡趣味：(一) 微觀傳遞機制</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_006.html" target="_blank" rel="noopener"><span class="ph-sm"><img src="img/23f2514c8615.jpg" alt="系主任的話 首圖" loading="lazy"></span><span class="mini-body"><span class="cat-label">總編輯的話</span>系主任的話</span><span class="a-arrow" aria-hidden="true">→</span></a></div>
+  </div>
+  <section class="catsec" id="v11-4-c0"><div class="dim"><span class="tag">SEC. 01</span><span class="line"></span><span class="tag">總編輯的話 · 2 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_006.html" target="_blank" rel="noopener"><span class="ph"><img src="img/23f2514c8615.jpg" alt="系主任的話 首圖" loading="lazy"></span><span class="cell-body">系主任的話</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_006-1.html" target="_blank" rel="noopener"><span class="ph"><img src="img/cd7723aae23e.jpg" alt="機械風雲榜 首圖" loading="lazy"></span><span class="cell-body">機械風雲榜</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v11-4-c1"><div class="dim"><span class="tag">SEC. 02</span><span class="line"></span><span class="tag">學生園地 · 5 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_003-1.html" target="_blank" rel="noopener"><span class="ph"><img src="img/91a2480b4528.jpg" alt="VAE 2018 研討會 參與心得 首圖" loading="lazy"></span><span class="cell-body">VAE 2018 研討會 參與心得</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_003-2.html" target="_blank" rel="noopener"><span class="ph"><img src="img/23cc386f3af4.jpg" alt="台大、成大系友聯誼會四川省聯合參訪 首圖" loading="lazy"></span><span class="cell-body">台大、成大系友聯誼會四川省聯合參訪</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_003-3.html" target="_blank" rel="noopener"><span class="ph"><img src="img/a9caaf5be486.jpg" alt="2018日本筑波大學 交流計畫 首圖" loading="lazy"></span><span class="cell-body">2018日本筑波大學 交流計畫</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_003-4.html" target="_blank" rel="noopener"><span class="ph"><img src="img/2bfd1d863d1a.jpg" alt="東元創意競賽 獲獎肯定 首圖" loading="lazy"></span><span class="cell-body">東元創意競賽 獲獎肯定</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_003-5.html" target="_blank" rel="noopener"><span class="ph"><img src="img/83d6b7fcb264.jpg" alt="從初學者到兩公尺 －我的跳高歷程 首圖" loading="lazy"></span><span class="cell-body">從初學者到兩公尺 －我的跳高歷程</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v11-4-c2"><div class="dim"><span class="tag">SEC. 03</span><span class="line"></span><span class="tag">系友/教師園地 · 7 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-6.html" target="_blank" rel="noopener"><span class="ph"><img src="img/50ff788102b6.jpg" alt="顆粒流的惡趣味：(一) 微觀傳遞機制 首圖" loading="lazy"></span><span class="cell-body">顆粒流的惡趣味：(一) 微觀傳遞機制</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-1.html" target="_blank" rel="noopener"><span class="ph"><img src="img/81a66028e3ab.jpg" alt="深冬巴黎的 Long Stay（下） 首圖" loading="lazy"></span><span class="cell-body">深冬巴黎的 Long Stay（下）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-2.html" target="_blank" rel="noopener"><span class="ph"><img src="img/1677f1b267d8.jpg" alt="日本工具機展覽紀事 （一） 首圖" loading="lazy"></span><span class="cell-body">日本工具機展覽紀事 （一）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-3.html" target="_blank" rel="noopener"><span class="ph"><img src="img/3433892699e4.jpg" alt="日本工具機展覽紀事 （二） 首圖" loading="lazy"></span><span class="cell-body">日本工具機展覽紀事 （二）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-4.html" target="_blank" rel="noopener"><span class="ph"><img src="img/9b1fa81a3143.jpg" alt="四大學院盃 教職員壘球聯誼賽 首圖" loading="lazy"></span><span class="cell-body">四大學院盃 教職員壘球聯誼賽</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-5.html" target="_blank" rel="noopener"><span class="ph"><img src="img/ec8632bf465d.jpg" alt="我與重機二三事 首圖" loading="lazy"></span><span class="cell-body">我與重機二三事</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_004-7.html" target="_blank" rel="noopener"><span class="ph"><img src="img/5a16ec9c6981.jpg" alt="規律生活 首圖" loading="lazy"></span><span class="cell-body">規律生活</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v11-4-c3"><div class="dim"><span class="tag">SEC. 04</span><span class="line"></span><span class="tag">系務動態 · 5 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_005-1.html" target="_blank" rel="noopener"><span class="ph"><img src="img/e1563db6f210.jpg" alt="本年度推動學術 國際化有成 首圖" loading="lazy"></span><span class="cell-body">本年度推動學術 國際化有成</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_005-5.html" target="_blank" rel="noopener"><span class="ph"><img src="img/86e4ff0b463f.jpg" alt="本年度外賓及高中生 參訪本系 首圖" loading="lazy"></span><span class="cell-body">本年度外賓及高中生 參訪本系</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_005-4.html" target="_blank" rel="noopener"><span class="ph"><img src="img/54bb5c0600db.jpg" alt="新館圍籬創意彩繪 老少幼隊伍奪冠 首圖" loading="lazy"></span><span class="cell-body">新館圍籬創意彩繪 老少幼隊伍奪冠</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_005-2.html" target="_blank" rel="noopener"><span class="ph"><img src="img/90673f3c447b.jpg" alt="莊嘉揚、廖洺漢 兩位老師榮升 首圖" loading="lazy"></span><span class="cell-body">莊嘉揚、廖洺漢 兩位老師榮升</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_005-3.html" target="_blank" rel="noopener"><span class="ph"><img src="img/427585932e2d.jpg" alt="楊鏡堂教授榮獲107學年度宗倬章先生講座 首圖" loading="lazy"></span><span class="cell-body">楊鏡堂教授榮獲107學年度宗倬章先生講座</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v11-4-c4"><div class="dim"><span class="tag">SEC. 05</span><span class="line"></span><span class="tag">更多專欄 · 2 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_001.html" target="_blank" rel="noopener"><span class="ph"><img src="img/4c512816ca31.jpg" alt="蔡昇富處長 創造工作價值的開路先鋒 首圖" loading="lazy"></span><span class="cell-body"><span class="cat-label">特別報導</span>蔡昇富處長 創造工作價值的開路先鋒</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/20181231/index_002.html" target="_blank" rel="noopener"><span class="ph"><img src="img/bf540b03901f.jpg" alt="楊宏智教授兼任飛安會主委 催生運安會成立 首圖" loading="lazy"></span><span class="cell-body"><span class="cat-label">焦點人物</span>楊宏智教授兼任飛安會主委 催生運安會成立</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section>
+  <nav class="pn"><a href="v12-1.html"><span class="k">← 較新一期</span><span class="t">第十二年 第一期</span></a><a class="next" href="v11-3.html"><span class="k">較舊一期 →</span><span class="t">第十一年 第三期</span></a></nav>
+  <footer>
+    <span>NTUME E-PAPER · VOL.11 / NO.4</span>
+    <span>資料來源：臺大機械系電子報</span>
+  </footer>
+</div>
+
+<button id="topgear" aria-label="回到頁首" title="回到頁首">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" id="gearsvg">
+    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+    <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var topbar = document.getElementById('topbar');
+  var gearBtn = document.getElementById('topgear');
+  var gearSvg = document.getElementById('gearsvg');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      topbar.classList.toggle('scrolled', y > 8);
+      gearBtn.classList.toggle('show', y > 480);
+      if (!reduced) gearSvg.style.transform = 'rotate(' + (y / 4) + 'deg)';
+      ticking = false;
+    });
+  }, { passive: true });
+  gearBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  function arm(root) {
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -5% 0px' });
+      root.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+    } else {
+      root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+  window.__armReveal = arm;
+  arm(document);
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip[data-target]');
+    if (!c) return;
+    var el = document.getElementById(c.getAttribute('data-target'));
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+</script>

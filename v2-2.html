@@ -1,0 +1,271 @@
+<title>機械系電子報 第二年 第二期</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --paper: #F4F6F8; --surface: #FFFFFF; --ink: #1C2530; --steel: #66788C;
+    --blueprint: #2456A6; --blueprint-soft: rgba(36,86,166,0.07);
+    --grid-line: rgba(36,86,166,0.05); --crimson: #8A2232; --border: #D5DCE4;
+    --head-bg: #1C2530; --head-ink: #F2F5F9; --head-blue: #8FB2E8; --head-steel: #AFBDCC;
+    --mark: rgba(36,86,166,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+      --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+      --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+      --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #12181F; --surface: #1A222D; --ink: #E4EAF1; --steel: #93A3B5;
+    --blueprint: #7FA8E8; --blueprint-soft: rgba(127,168,232,0.10);
+    --grid-line: rgba(127,168,232,0.05); --crimson: #D98A94; --border: #2C3846;
+    --head-bg: #0D1218; --mark: rgba(127,168,232,0.22);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0; background: var(--paper);
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--ink); font-family: "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+    font-size: 16px; line-height: 1.8;
+  }
+  a { color: inherit; text-decoration: none; }
+  mark { background: var(--mark); color: inherit; padding: 0 1px; }
+  :focus-visible { outline: 2px solid var(--blueprint); outline-offset: 2px; }
+
+  .topbar { position: sticky; top: 0; z-index: 50; background: var(--head-bg); color: var(--head-ink); transition: box-shadow .25s; }
+  .topbar.scrolled { box-shadow: 0 4px 18px rgba(10,16,24,.35); }
+  .topbar-in { max-width: 1080px; margin: 0 auto; padding: 13px 24px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: baseline; gap: 12px; margin-right: auto; }
+  .brand a { display: flex; align-items: baseline; gap: 12px; }
+  .brand .zh { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: 20px; letter-spacing: .04em; }
+  .brand .no { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--head-blue); letter-spacing: .14em; }
+  .top-links { display: flex; gap: 16px; align-items: center; font-family: "IBM Plex Mono",monospace; font-size: 12px; }
+  .top-links a { color: var(--head-steel); padding: 2px 0; border-bottom: 1px solid transparent; transition: color .15s,border-color .15s; }
+  .top-links a:hover, .top-links a:focus-visible { color: var(--head-ink); border-color: var(--head-blue); }
+  .searchbox { display: flex; align-items: center; gap: 8px; border: 1px solid #3A4859; background: rgba(255,255,255,.06); padding: 5px 12px; }
+  .searchbox:focus-within { border-color: var(--head-blue); }
+  .searchbox input { background: none; border: none; outline: none; color: var(--head-ink); font-family: "Noto Sans TC",sans-serif; font-size: 13.5px; width: 165px; }
+  .searchbox input::placeholder { color: #7C8CA0; }
+  .searchbox .glyph { color: var(--head-blue); font-family: "IBM Plex Mono",monospace; font-size: 13px; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px 96px; }
+  .dim { display: flex; align-items: center; gap: 16px; margin: 52px 0 22px; }
+  .dim .line { flex: 1; height: 1px; background: var(--blueprint); position: relative; }
+  .dim .line::before, .dim .line::after { content: ""; position: absolute; top: -3.5px; width: 1px; height: 8px; background: var(--blueprint); }
+  .dim .line::before { left: 0; } .dim .line::after { right: 0; }
+  .dim .tag { font-family: "IBM Plex Mono",monospace; font-size: 12px; letter-spacing: .16em; color: var(--blueprint); white-space: nowrap; }
+  h1.page { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(26px,4.5vw,36px); line-height: 1.35; margin: 26px 0 4px; text-wrap: balance; }
+  .page-meta { font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--steel); letter-spacing: .1em; display: flex; gap: 16px; flex-wrap: wrap; }
+  .page-meta a { color: var(--blueprint); border-bottom: 1px solid transparent; }
+  .page-meta a:hover { border-color: var(--blueprint); }
+  .sec-note { color: var(--steel); font-size: 14px; margin: 0 0 8px; }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 6px; }
+  .chip { font-family: "Noto Sans TC",sans-serif; font-size: 13px; cursor: pointer; padding: 4px 13px;
+    border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--steel);
+    transition: border-color .15s,color .15s,background .15s,transform .1s; }
+  .chip b { font-family: "IBM Plex Mono",monospace; font-weight: 500; font-size: 11px; color: var(--blueprint); }
+  .chip:hover { border-color: var(--blueprint); color: var(--ink); }
+  .chip:active { transform: scale(.96); }
+  .chip.hot { background: var(--crimson); border-color: var(--crimson); color: #fff; }
+  .chip.hot b { color: rgba(255,255,255,.75); }
+
+  /* hero */
+  .hero { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; margin-top: 20px; }
+  .hero.solo { grid-template-columns: 1fr; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; } }
+  .feature { border: 1.5px solid var(--ink); background: var(--surface); padding: 0; display: block; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+  .feature:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(28,37,48,.10); }
+  .feature-body { display: block; padding: 22px 28px 26px; }
+
+  /* photos: 預設全彩, hover 微放大提亮 */
+  .ph { position: relative; display: block; aspect-ratio: 3/2; overflow: hidden; background: var(--blueprint-soft); }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .feature:hover .ph img, .cell:hover .ph img, .mini:hover .ph-sm img {
+    transform: scale(1.04); filter: brightness(1.05) saturate(1.06); }
+  .ph.noimg { display: grid; place-items: center; }
+  .ph.noimg svg { width: 46px; height: 46px; color: var(--blueprint); opacity: .8; }
+  .ph-sm { position: relative; display: block; width: 72px; height: 72px; flex-shrink: 0; overflow: hidden; background: var(--blueprint-soft); }
+  .ph-sm img { width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: filter .3s, transform .3s; }
+  .ph-sm.noimg { display: grid; place-items: center; }
+  .ph-sm.noimg svg { width: 30px; height: 30px; color: var(--blueprint); opacity: .8; }
+
+  /* procedural issue cover (list page) */
+  .coversvg { display: block; width: 100%; aspect-ratio: 3/2; height: auto; }
+  .cat-label { display: block; font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .16em; color: var(--blueprint); margin-bottom: 8px; }
+  .feature h3 { font-family: "Noto Serif TC",serif; font-weight: 900; font-size: clamp(20px,3.2vw,27px); line-height: 1.5; margin: 0; text-wrap: balance; transition: color .15s; }
+  .feature:hover h3 { color: var(--blueprint); }
+  .excerpt { display: block; border-left: 2px solid var(--blueprint); background: var(--blueprint-soft); padding: 10px 16px; font-size: 14px; line-height: 1.9; color: var(--steel); margin-top: 14px; }
+  .excerpt .x-tag { font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .read { display: inline-block; margin-top: 16px; font-family: "IBM Plex Mono",monospace; font-size: 12px; color: var(--crimson); letter-spacing: .1em; }
+  .side { display: grid; gap: 12px; align-content: start; }
+  .mini { display: flex; gap: 14px; align-items: center; border: 1px solid var(--border); background: var(--surface); padding: 12px 16px; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s; }
+  .mini:hover { transform: translateX(4px); border-color: var(--blueprint); }
+  .mini .mini-body { display: block; min-width: 0; padding-right: 14px; }
+  .a-arrow { position: absolute; right: 14px; bottom: 10px; font-family: "IBM Plex Mono",monospace; font-size: 13px; color: var(--blueprint); opacity: 0; transform: translateX(-6px); transition: opacity .18s,transform .18s; }
+  .mini:hover .a-arrow, .cell:hover .a-arrow, .icard:hover .a-arrow { opacity: 1; transform: translateX(0); }
+
+  /* category sections on issue pages */
+  .catsec { scroll-margin-top: 96px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 12px; }
+  .cell { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; font-size: 14.5px; line-height: 1.65; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .cell:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 8px 18px rgba(28,37,48,.08); }
+  .cell-body { display: block; padding: 12px 16px 24px; }
+
+  /* prev / next */
+  .pn { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 56px; }
+  @media (max-width: 620px) { .pn { grid-template-columns: 1fr; } }
+  .pn a { border: 1px solid var(--border); background: var(--surface); padding: 16px 20px; transition: transform .18s,border-color .18s; }
+  .pn a:hover { border-color: var(--blueprint); transform: translateY(-2px); }
+  .pn .k { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 4px; }
+  .pn .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 16px; }
+  .pn .next { text-align: right; grid-column: 2; }
+  @media (max-width: 620px) { .pn .next { grid-column: auto; } }
+
+  /* list page: issue cards */
+  .igrid { display: grid; grid-template-columns: repeat(auto-fill,minmax(250px,1fr)); gap: 14px; }
+  .icard { display: block; border: 1px solid var(--border); background: var(--surface); padding: 0; overflow: hidden; position: relative; transition: transform .18s,border-color .18s,box-shadow .18s; }
+  .icard:hover { transform: translateY(-3px); border-color: var(--blueprint); box-shadow: 0 10px 22px rgba(28,37,48,.09); }
+  .icard:hover .coversvg { opacity: .85; }
+  .coversvg { transition: opacity .25s; }
+  .icard-body { display: block; padding: 14px 20px 26px; border-top: 1px solid var(--border); }
+  .icard .no { font-family: "IBM Plex Mono",monospace; font-size: 10.5px; letter-spacing: .14em; color: var(--blueprint); display: block; margin-bottom: 6px; }
+  .icard .t { font-family: "Noto Serif TC",serif; font-weight: 700; font-size: 18px; line-height: 1.5; display: block; transition: color .15s; }
+  .icard:hover .t { color: var(--blueprint); }
+  .icard .d { font-family: "IBM Plex Mono",monospace; font-size: 11px; color: var(--steel); letter-spacing: .08em; display: block; margin: 4px 0 8px; }
+  .icard .tags { font-size: 12px; color: var(--steel); line-height: 1.7; }
+  .icard.latest { border: 1.5px solid var(--crimson); }
+  .icard.latest .badge { position: absolute; top: -1px; right: -1px; background: var(--crimson); color: #fff; font-family: "IBM Plex Mono",monospace; font-size: 10px; letter-spacing: .12em; padding: 3px 10px; }
+  .result-info { font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--blueprint); letter-spacing: .1em; margin: 10px 0 0; min-height: 18px; }
+  .hidden { display: none !important; }
+
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity .5s,transform .5s; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+  #topgear { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 46px; height: 46px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface); color: var(--blueprint); cursor: pointer;
+    display: grid; place-items: center; opacity: 0; pointer-events: none; transition: opacity .25s,transform .15s;
+    box-shadow: 0 6px 16px rgba(28,37,48,.12); }
+  #topgear.show { opacity: 1; pointer-events: auto; }
+  #topgear:hover { transform: scale(1.08); }
+  #topgear svg { width: 26px; height: 26px; display: block; }
+
+  footer { margin-top: 72px; padding-top: 18px; border-top: 1.5px solid var(--ink);
+    font-family: "IBM Plex Mono",monospace; font-size: 11.5px; color: var(--steel);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand"><a href="index.html">
+      <span class="zh">機械系電子報</span>
+      <span class="no">VOL.2 / NO.2 · 2009/06/30</span>
+    </a></div>
+    <nav class="top-links">
+      <a href="index.html">← 期別列表</a>
+      <a href="https://www.me.ntu.edu.tw" target="_blank" rel="noopener">機械系網站</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <h1 class="page">第二年 第二期</h1>
+  <div class="page-meta">
+    <span>VOL.2 / NO.2</span><span>發行日 2009/06/30</span><span>共 12 篇</span>
+    <a href="https://epaper.ntu.edu.tw/view.php?listid=148&amp;id=8534" target="_blank" rel="noopener">在原站開啟本期 →</a>
+  </div>
+  <div class="chips"><button class="chip" data-target="v2-2-c0">學生園地 <b>5</b></button><button class="chip" data-target="v2-2-c1">系友/教師園地 <b>4</b></button><button class="chip" data-target="v2-2-c2">系務動態 <b>1</b></button><button class="chip" data-target="v2-2-c2">機械工廠園地 <b>1</b></button><button class="chip" data-target="v2-2-c2">環境安全衛生專欄 <b>1</b></button></div>
+  <div class="hero">
+    <a class="feature reveal" href="http://www.me.ntu.edu.tw/epaper/980630/news01.pdf" target="_blank" rel="noopener">
+      <svg class="coversvg" viewBox="0 0 360 240" role="img" aria-label="第二年 第二期 封面"><rect width="360" height="240" fill="var(--blueprint-soft)"/><path d="M0 60H360M0 120H360M0 180H360M60 0V240M120 0V240M180 0V240M240 0V240M300 0V240" stroke="var(--grid-line)" stroke-width="1"/><g opacity="0.5"><circle cx="206" cy="111" r="36" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="206" cy="111" r="22" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="206" cy="111" r="3" fill="var(--blueprint)"/></g><g opacity="0.5"><circle cx="217" cy="88" r="57" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="217" cy="88" r="43" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="217" cy="88" r="3" fill="var(--blueprint)"/></g><g opacity="0.5"><circle cx="208" cy="100" r="35" fill="none" stroke="var(--blueprint)" stroke-width="7" stroke-dasharray="7 6"/><circle cx="208" cy="100" r="21" fill="none" stroke="var(--blueprint)" stroke-width="1.2"/><circle cx="208" cy="100" r="3" fill="var(--blueprint)"/></g><text x="22" y="172" font-family="IBM Plex Mono,monospace" font-size="40" font-weight="600" letter-spacing="2" fill="var(--ink)">VOL.2</text><text x="22" y="200" font-family="IBM Plex Mono,monospace" font-size="17" letter-spacing="2" fill="var(--blueprint)">NO.2</text><text x="22" y="222" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing="1.5" fill="var(--steel)">2009/06/30</text></svg>
+      <span class="feature-body">
+        <span class="cat-label">FEATURE — 系務動態</span>
+        <h3>工綜館一樓電梯口新增機械系電子螢幕佈告欄：</h3>
+        
+        <span class="read">READ MORE →</span>
+      </span>
+    </a>
+    <div class="side"><a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/980630/APEEC.pdf" target="_blank" rel="noopener"><span class="ph-sm noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z"/><path d="M7 11.5V16c0 1.2 10 1.2 10 0v-4.5"/><path d="M21 9.5V14"/></svg></span><span class="mini-body"><span class="cat-label">系友/教師園地</span>本系承辦之 &quot;美國機械工程學會泛亞會議（為知識型社會打造工程教育）&quot; 圓滿結束 （ASME 2009 Asia-Pacific Congress: Engineering Education in Knowledge Based Society）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/980630/s1.pdf" target="_blank" rel="noopener"><span class="ph-sm noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="mini-body"><span class="cat-label">學生園地</span>本系所6月7日舉行97學年度畢業典禮</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="mini reveal" href="http://www.me.ntu.edu.tw/epaper/980630/work01.pdf" target="_blank" rel="noopener"><span class="ph-sm noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.5 6.3a4.6 4.6 0 0 1-6 5.5l-6.4 6.4-2.3-2.3 6.4-6.4a4.6 4.6 0 0 1 5.5-6l-2.6 2.6.8 2.4 2.4.8 2.2-3Z"/></svg></span><span class="mini-body"><span class="cat-label">機械工廠園地</span>生活科技與實務課程</span><span class="a-arrow" aria-hidden="true">→</span></a></div>
+  </div>
+  <section class="catsec" id="v2-2-c0"><div class="dim"><span class="tag">SEC. 01</span><span class="line"></span><span class="tag">學生園地 · 5 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/s1.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="cell-body">本系所6月7日舉行97學年度畢業典禮</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/s2.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="cell-body">本系所6月7日舉行97學年度畢業典禮</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/S5.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="cell-body">本系所6月7日舉行97學年度畢業典禮</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/s4.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="cell-body">2009年6月1日機械之夜 &quot;曙光&quot;</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/s3.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3c2.6 2.2 3.6 5.3 3.6 8.4L14 13h-4l-1.6-1.6C8.4 8.3 9.4 5.2 12 3Z"/><circle cx="12" cy="8.5" r="1.4"/><path d="M10 13l-2.5 3.5M14 13l2.5 3.5M12 14v4"/></svg></span><span class="cell-body">參加2009國際計算、實驗工程與科學研討會心得報告</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v2-2-c1"><div class="dim"><span class="tag">SEC. 02</span><span class="line"></span><span class="tag">系友/教師園地 · 4 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/APEEC.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z"/><path d="M7 11.5V16c0 1.2 10 1.2 10 0v-4.5"/><path d="M21 9.5V14"/></svg></span><span class="cell-body">本系承辦之 &quot;美國機械工程學會泛亞會議（為知識型社會打造工程教育）&quot; 圓滿結束 （ASME 2009 Asia-Pacific Congress: Engineering Education in Knowledge Based Society）</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/ASPACC2009.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z"/><path d="M7 11.5V16c0 1.2 10 1.2 10 0v-4.5"/><path d="M21 9.5V14"/></svg></span><span class="cell-body">(檔案較大，建議另存新檔觀看)</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/t2.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z"/><path d="M7 11.5V16c0 1.2 10 1.2 10 0v-4.5"/><path d="M21 9.5V14"/></svg></span><span class="cell-body">赴德國烏姆出席「小型太陽能發電研討會 (Symposium on Small PV-Applications Rural Electrification and Commercial Use)」 以及慕尼黑參觀「Intersolar 2009展覽會」出國報告書</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/fr01.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5L12 14 3 9.5Z"/><path d="M7 11.5V16c0 1.2 10 1.2 10 0v-4.5"/><path d="M21 9.5V14"/></svg></span><span class="cell-body">2009年5月11日1959級畢業系友回娘家</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section><section class="catsec" id="v2-2-c2"><div class="dim"><span class="tag">SEC. 03</span><span class="line"></span><span class="tag">更多專欄 · 3 篇</span></div><div class="grid"><a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/news01.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg></span><span class="cell-body"><span class="cat-label">系務動態</span>工綜館一樓電梯口新增機械系電子螢幕佈告欄：</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/work01.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20.5 6.3a4.6 4.6 0 0 1-6 5.5l-6.4 6.4-2.3-2.3 6.4-6.4a4.6 4.6 0 0 1 5.5-6l-2.6 2.6.8 2.4 2.4.8 2.2-3Z"/></svg></span><span class="cell-body"><span class="cat-label">機械工廠園地</span>生活科技與實務課程</span><span class="a-arrow" aria-hidden="true">→</span></a>
+<a class="cell reveal" href="http://www.me.ntu.edu.tw/epaper/980630/en01.pdf" target="_blank" rel="noopener"><span class="ph noimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.3-3 7.4-7.5 9.5-4.5-2.1-7.5-5.2-7.5-9.5V6l7.5-3Z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span><span class="cell-body"><span class="cat-label">環境安全衛生專欄</span>防範車禍 注意安全</span><span class="a-arrow" aria-hidden="true">→</span></a></div></section>
+  <nav class="pn"><a href="v2-3.html"><span class="k">← 較新一期</span><span class="t">第二年 第三期</span></a><a class="next" href="v1-4.html"><span class="k">較舊一期 →</span><span class="t">第一年 第四期</span></a></nav>
+  <footer>
+    <span>NTUME E-PAPER · VOL.2 / NO.2</span>
+    <span>資料來源：臺大機械系電子報</span>
+  </footer>
+</div>
+
+<button id="topgear" aria-label="回到頁首" title="回到頁首">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" id="gearsvg">
+    <path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/>
+    <path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/>
+  </svg>
+</button>
+
+<script>
+(function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var topbar = document.getElementById('topbar');
+  var gearBtn = document.getElementById('topgear');
+  var gearSvg = document.getElementById('gearsvg');
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var y = window.scrollY;
+      topbar.classList.toggle('scrolled', y > 8);
+      gearBtn.classList.toggle('show', y > 480);
+      if (!reduced) gearSvg.style.transform = 'rotate(' + (y / 4) + 'deg)';
+      ticking = false;
+    });
+  }, { passive: true });
+  gearBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  function arm(root) {
+    if (!reduced && 'IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { rootMargin: '0px 0px -5% 0px' });
+      root.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io.observe(el); });
+    } else {
+      root.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }
+  }
+  window.__armReveal = arm;
+  arm(document);
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('.chip[data-target]');
+    if (!c) return;
+    var el = document.getElementById(c.getAttribute('data-target'));
+    if (el) el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+</script>
